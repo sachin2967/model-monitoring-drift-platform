@@ -85,6 +85,34 @@ The [report](repeated_drift_report.json) includes all scenarios and intervals.
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/evaluate_repeated_drift.py
 ```
 
+### Delayed-label replay
+
+Four controlled 100-event windows isolate input drift, score drift, and
+concept drift. The replay splits labels received from labels old enough to
+evaluate. It uses the same report logic as the fraud-window endpoint.
+
+| Window | Input flags | Score flag | AP at 48 h | ROC-AUC at 48 h |
+| --- | --- | --- | ---: | ---: |
+| Stable control | None | No | 0.894 | 0.871 |
+| Input shift | V1 | No | 0.894 | 0.871 |
+| Score shift | None | Yes | 0.894 | 0.871 |
+| Concept shift | None | No | 0.280 | 0.129 |
+
+All windows had 20 labels after 2 hours, with none eligible under the
+four-hour minimum prediction age. Mature coverage was 50% at 12 hours
+and 90% at 48 hours. The score shift preserved ranking while raising the
+raw-score Brier score from 0.150 to 0.258. The replay also rejects a valid
+reference that declares a different model version. See the
+[replay report](delayed_label_replay_report.json) for the per-cutoff results.
+
+```bash
+python scripts/replay_delayed_labels.py
+```
+
+The control reuses the reference values by design. These synthetic
+windows illustrate the report behavior. Alert rates, real label delays,
+and production performance remain unmeasured.
+
 ## Architecture
 
 ```mermaid
@@ -117,6 +145,7 @@ cd model-monitoring-drift-platform
 python -m venv .venv && source .venv/bin/activate     # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 make experiment   # regenerate drift_benchmark_report.json
+make replay-labels # regenerate delayed_label_replay_report.json
 make test         # lint and tests
 make api          # http://127.0.0.1:8030/docs
 make dashboard    # Streamlit cockpit
@@ -161,6 +190,7 @@ operational heuristics that have not been calibrated on live traffic.
 | `api/app.py` | FastAPI application |
 | `streamlit_app/` | Synthetic dashboard plus **Fraud Pilot** page |
 | `scripts/run_drift_experiments.py` | Reproducible synthetic experiment |
+| `scripts/replay_delayed_labels.py` | Synthetic multi-window replay with staggered label arrivals |
 | `tests/` | Detector, validation, and API tests |
 | `docs/` | Architecture, limits, operations |
 

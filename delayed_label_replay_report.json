@@ -1,0 +1,361 @@
+{
+  "scope": "deterministic synthetic replay; no live fraud records or production alert-rate estimate",
+  "seed": 42,
+  "model_version": "4030bbd316a060dfdf7c8f2c91ce326a383a003e55728e2346605abe0b775ed9",
+  "reference_version": "9192a12fb342f33875b75c8f643d2d4ebce6a72f2c123bbecc5c68e8686a6e3d",
+  "minimum_prediction_age_hours": 4.0,
+  "arrival_schedule": {
+    "1h": 20,
+    "6h": 30,
+    "36h": 40,
+    "unobserved": 10
+  },
+  "windows": {
+    "stable": {
+      "rows": 100,
+      "predictions_start_at": "2020-01-01T00:00:00+00:00",
+      "predictions_end_at": "2020-01-01T00:01:39+00:00",
+      "distribution_diagnostics": {
+        "overall_status": "HEALTHY",
+        "flagged_inputs": [],
+        "score_drift": {
+          "flagged": false,
+          "psi": 0.0
+        }
+      },
+      "checkpoints": [
+        {
+          "hours_after_window": 0.5,
+          "as_of": "2020-01-01T00:31:39+00:00",
+          "status": "insufficient_mature_labels",
+          "received_label_rows": 0,
+          "received_label_coverage": 0.0,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 0,
+          "coverage": 0.0,
+          "minimum_rows": 25
+        },
+        {
+          "hours_after_window": 2,
+          "as_of": "2020-01-01T02:01:39+00:00",
+          "status": "insufficient_mature_labels",
+          "received_label_rows": 20,
+          "received_label_coverage": 0.2,
+          "labels_pending_minimum_age": 20,
+          "labeled_rows": 0,
+          "coverage": 0.0,
+          "minimum_rows": 25
+        },
+        {
+          "hours_after_window": 12,
+          "as_of": "2020-01-01T12:01:39+00:00",
+          "status": "evaluated",
+          "received_label_rows": 50,
+          "received_label_coverage": 0.5,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 50,
+          "coverage": 0.5,
+          "minimum_rows": 25,
+          "positive_labels": 26,
+          "negative_labels": 24,
+          "average_precision": 0.8920207929144983,
+          "roc_auc": 0.889423076923077,
+          "uncalibrated_score_brier": 0.14651056435386817,
+          "confusion_matrix": {
+            "true_negative": 20,
+            "false_positive": 4,
+            "false_negative": 7,
+            "true_positive": 19
+          },
+          "illustrative_cost_units": 144,
+          "ranking_metrics_status": "available"
+        },
+        {
+          "hours_after_window": 48,
+          "as_of": "2020-01-03T00:01:39+00:00",
+          "status": "evaluated",
+          "received_label_rows": 90,
+          "received_label_coverage": 0.9,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 90,
+          "coverage": 0.9,
+          "minimum_rows": 25,
+          "positive_labels": 51,
+          "negative_labels": 39,
+          "average_precision": 0.8937768608485797,
+          "roc_auc": 0.8712921065862242,
+          "uncalibrated_score_brier": 0.15003953539866505,
+          "confusion_matrix": {
+            "true_negative": 33,
+            "false_positive": 6,
+            "false_negative": 12,
+            "true_positive": 39
+          },
+          "illustrative_cost_units": 246,
+          "ranking_metrics_status": "available"
+        }
+      ]
+    },
+    "input_shift": {
+      "rows": 100,
+      "predictions_start_at": "2020-01-04T00:00:00+00:00",
+      "predictions_end_at": "2020-01-04T00:01:39+00:00",
+      "distribution_diagnostics": {
+        "overall_status": "HEALTHY",
+        "flagged_inputs": [
+          "V1"
+        ],
+        "score_drift": {
+          "flagged": false,
+          "psi": 0.0
+        }
+      },
+      "checkpoints": [
+        {
+          "hours_after_window": 0.5,
+          "as_of": "2020-01-04T00:31:39+00:00",
+          "status": "insufficient_mature_labels",
+          "received_label_rows": 0,
+          "received_label_coverage": 0.0,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 0,
+          "coverage": 0.0,
+          "minimum_rows": 25
+        },
+        {
+          "hours_after_window": 2,
+          "as_of": "2020-01-04T02:01:39+00:00",
+          "status": "insufficient_mature_labels",
+          "received_label_rows": 20,
+          "received_label_coverage": 0.2,
+          "labels_pending_minimum_age": 20,
+          "labeled_rows": 0,
+          "coverage": 0.0,
+          "minimum_rows": 25
+        },
+        {
+          "hours_after_window": 12,
+          "as_of": "2020-01-04T12:01:39+00:00",
+          "status": "evaluated",
+          "received_label_rows": 50,
+          "received_label_coverage": 0.5,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 50,
+          "coverage": 0.5,
+          "minimum_rows": 25,
+          "positive_labels": 26,
+          "negative_labels": 24,
+          "average_precision": 0.8920207929144983,
+          "roc_auc": 0.889423076923077,
+          "uncalibrated_score_brier": 0.14651056435386817,
+          "confusion_matrix": {
+            "true_negative": 20,
+            "false_positive": 4,
+            "false_negative": 7,
+            "true_positive": 19
+          },
+          "illustrative_cost_units": 144,
+          "ranking_metrics_status": "available"
+        },
+        {
+          "hours_after_window": 48,
+          "as_of": "2020-01-06T00:01:39+00:00",
+          "status": "evaluated",
+          "received_label_rows": 90,
+          "received_label_coverage": 0.9,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 90,
+          "coverage": 0.9,
+          "minimum_rows": 25,
+          "positive_labels": 51,
+          "negative_labels": 39,
+          "average_precision": 0.8937768608485797,
+          "roc_auc": 0.8712921065862242,
+          "uncalibrated_score_brier": 0.15003953539866505,
+          "confusion_matrix": {
+            "true_negative": 33,
+            "false_positive": 6,
+            "false_negative": 12,
+            "true_positive": 39
+          },
+          "illustrative_cost_units": 246,
+          "ranking_metrics_status": "available"
+        }
+      ]
+    },
+    "score_shift": {
+      "rows": 100,
+      "predictions_start_at": "2020-01-07T00:00:00+00:00",
+      "predictions_end_at": "2020-01-07T00:01:39+00:00",
+      "distribution_diagnostics": {
+        "overall_status": "HEALTHY",
+        "flagged_inputs": [],
+        "score_drift": {
+          "flagged": true,
+          "psi": 4.7505
+        }
+      },
+      "checkpoints": [
+        {
+          "hours_after_window": 0.5,
+          "as_of": "2020-01-07T00:31:39+00:00",
+          "status": "insufficient_mature_labels",
+          "received_label_rows": 0,
+          "received_label_coverage": 0.0,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 0,
+          "coverage": 0.0,
+          "minimum_rows": 25
+        },
+        {
+          "hours_after_window": 2,
+          "as_of": "2020-01-07T02:01:39+00:00",
+          "status": "insufficient_mature_labels",
+          "received_label_rows": 20,
+          "received_label_coverage": 0.2,
+          "labels_pending_minimum_age": 20,
+          "labeled_rows": 0,
+          "coverage": 0.0,
+          "minimum_rows": 25
+        },
+        {
+          "hours_after_window": 12,
+          "as_of": "2020-01-07T12:01:39+00:00",
+          "status": "evaluated",
+          "received_label_rows": 50,
+          "received_label_coverage": 0.5,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 50,
+          "coverage": 0.5,
+          "minimum_rows": 25,
+          "positive_labels": 26,
+          "negative_labels": 24,
+          "average_precision": 0.8920207929144983,
+          "roc_auc": 0.889423076923077,
+          "uncalibrated_score_brier": 0.2857172884152728,
+          "confusion_matrix": {
+            "true_negative": 0,
+            "false_positive": 24,
+            "false_negative": 0,
+            "true_positive": 26
+          },
+          "illustrative_cost_units": 24,
+          "ranking_metrics_status": "available"
+        },
+        {
+          "hours_after_window": 48,
+          "as_of": "2020-01-09T00:01:39+00:00",
+          "status": "evaluated",
+          "received_label_rows": 90,
+          "received_label_coverage": 0.9,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 90,
+          "coverage": 0.9,
+          "minimum_rows": 25,
+          "positive_labels": 51,
+          "negative_labels": 39,
+          "average_precision": 0.8937768608485797,
+          "roc_auc": 0.8712921065862242,
+          "uncalibrated_score_brier": 0.2580047880625273,
+          "confusion_matrix": {
+            "true_negative": 0,
+            "false_positive": 39,
+            "false_negative": 0,
+            "true_positive": 51
+          },
+          "illustrative_cost_units": 39,
+          "ranking_metrics_status": "available"
+        }
+      ]
+    },
+    "concept_shift": {
+      "rows": 100,
+      "predictions_start_at": "2020-01-10T00:00:00+00:00",
+      "predictions_end_at": "2020-01-10T00:01:39+00:00",
+      "distribution_diagnostics": {
+        "overall_status": "HEALTHY",
+        "flagged_inputs": [],
+        "score_drift": {
+          "flagged": false,
+          "psi": 0.0
+        }
+      },
+      "checkpoints": [
+        {
+          "hours_after_window": 0.5,
+          "as_of": "2020-01-10T00:31:39+00:00",
+          "status": "insufficient_mature_labels",
+          "received_label_rows": 0,
+          "received_label_coverage": 0.0,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 0,
+          "coverage": 0.0,
+          "minimum_rows": 25
+        },
+        {
+          "hours_after_window": 2,
+          "as_of": "2020-01-10T02:01:39+00:00",
+          "status": "insufficient_mature_labels",
+          "received_label_rows": 20,
+          "received_label_coverage": 0.2,
+          "labels_pending_minimum_age": 20,
+          "labeled_rows": 0,
+          "coverage": 0.0,
+          "minimum_rows": 25
+        },
+        {
+          "hours_after_window": 12,
+          "as_of": "2020-01-10T12:01:39+00:00",
+          "status": "evaluated",
+          "received_label_rows": 50,
+          "received_label_coverage": 0.5,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 50,
+          "coverage": 0.5,
+          "minimum_rows": 25,
+          "positive_labels": 24,
+          "negative_labels": 26,
+          "average_precision": 0.3174516146386843,
+          "roc_auc": 0.11057692307692307,
+          "uncalibrated_score_brier": 0.5147236484874348,
+          "confusion_matrix": {
+            "true_negative": 7,
+            "false_positive": 19,
+            "false_negative": 20,
+            "true_positive": 4
+          },
+          "illustrative_cost_units": 419,
+          "ranking_metrics_status": "available"
+        },
+        {
+          "hours_after_window": 48,
+          "as_of": "2020-01-12T00:01:39+00:00",
+          "status": "evaluated",
+          "received_label_rows": 90,
+          "received_label_coverage": 0.9,
+          "labels_pending_minimum_age": 0,
+          "labeled_rows": 90,
+          "coverage": 0.9,
+          "minimum_rows": 25,
+          "positive_labels": 39,
+          "negative_labels": 51,
+          "average_precision": 0.27979827854647155,
+          "roc_auc": 0.12870789341377578,
+          "uncalibrated_score_brier": 0.5199071934370925,
+          "confusion_matrix": {
+            "true_negative": 12,
+            "false_positive": 39,
+            "false_negative": 33,
+            "true_positive": 6
+          },
+          "illustrative_cost_units": 699,
+          "ranking_metrics_status": "available"
+        }
+      ]
+    }
+  },
+  "mismatched_reference": {
+    "rejected": true,
+    "reason": "Window model/feature versions do not match the reference."
+  }
+}

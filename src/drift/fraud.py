@@ -139,16 +139,23 @@ class FraudReference:
         )
         frame["model_score"] = [event.score for event in events]
         drift = self.engine.evaluate_batch(frame)
-        mature = [
+        received = [
             event
             for event in events
             if event.label is not None
             and event.label_available_at <= window.as_of
-            and (window.as_of - event.created_at).total_seconds()
+        ]
+        mature = [
+            event
+            for event in received
+            if (window.as_of - event.created_at).total_seconds()
             >= window.minimum_label_age_seconds
         ]
         performance = {
             "status": "insufficient_mature_labels",
+            "received_label_rows": len(received),
+            "received_label_coverage": len(received) / len(events),
+            "labels_pending_minimum_age": len(received) - len(mature),
             "labeled_rows": len(mature),
             "coverage": len(mature) / len(events),
             "minimum_rows": 25,

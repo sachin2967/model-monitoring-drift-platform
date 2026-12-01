@@ -34,3 +34,13 @@ The separate Fraud Pilot page retrieves persisted reports by ID using server-sid
 states and provenance; errors clear the previous report. Configuring a reference
 does not automatically ingest traffic. Multi-tenant authorization, automated alert delivery, cloud load/availability
 testing, retention policy and monitoring of this service remain launch gates.
+
+### Label coverage in fraud-window reports
+
+`received_label_rows` and `received_label_coverage` count labels available
+by the report's `as_of` cutoff. `labels_pending_minimum_age` counts received
+labels whose predictions are too recent under `minimum_label_age_seconds`.
+`labeled_rows` and `coverage` count the mature subset used for performance
+metrics. Historical stored reports created before these fields were added
+remain retrievable. Run the synthetic multi-window replay with
+`python scripts/replay_delayed_labels.py`.

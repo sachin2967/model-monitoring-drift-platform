@@ -1,9 +1,12 @@
-.PHONY: experiment api dashboard test lint docker
+.PHONY: experiment replay-labels api dashboard test lint docker
 
 PYTHON ?= python
 
 experiment:
 	$(PYTHON) scripts/run_drift_experiments.py
+
+replay-labels:
+	$(PYTHON) scripts/replay_delayed_labels.py
 
 api:
 	$(PYTHON) -m uvicorn api.app:app --host 127.0.0.1 --port 8030

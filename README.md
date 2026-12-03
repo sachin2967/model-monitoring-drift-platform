@@ -8,6 +8,15 @@ Tabular drift monitoring (PSI, KS, Wasserstein, chi-square, missingness) with a
 synthetic demonstration, and a separate fraud-pilot interface that monitors real
 exported prediction cohorts against a versioned training-only reference.
 
+**At a glance**
+
+| | |
+| --- | --- |
+| **Problem** | Detect when a deployed model's inputs or performance change, and avoid confusing the two |
+| **Result** | In a controlled concept-drift window every distribution check stayed healthy while ROC-AUC fell to **0.129** (vs 0.871 in the matched stable window) once labels matured: input monitoring alone would have missed it. False-alert rates come from **1,000 seeded window evaluations** with Wilson intervals |
+| **Engineering** | PSI, KS, Wasserstein, chi-square and missingness detectors, delayed-label replay that separates labels received from labels mature enough to score, a fraud-cohort endpoint with training-only references, FastAPI and Streamlit |
+| **Stack** | Python · SciPy · scikit-learn · pandas · FastAPI · Streamlit · Docker · GitHub Actions |
+
 > **Scope.** A portfolio prototype, not a production monitoring service. The
 > demonstration experiment uses generated data and six designed scenarios. Feature
 > drift is not model failure; performance monitoring needs reliable delayed labels.

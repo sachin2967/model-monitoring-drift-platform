@@ -87,6 +87,8 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/evaluate_repeated_drift.
 
 ### Delayed-label replay
 
+For a cross-repository HTTP example, run the [fraud-to-monitoring handoff](https://github.com/sachin2967/fraud-risk-scoring-pipeline#replay-the-fraud-to-monitoring-handoff).
+
 Four controlled 100-event windows isolate input drift, score drift, and
 concept drift. The replay splits labels received from labels old enough to
 evaluate. It uses the same report logic as the fraud-window endpoint.
@@ -205,7 +207,7 @@ monitoring of the monitor and cloud load/availability evidence are not implement
 
 [Fraud risk scoring](https://github.com/sachin2967/fraud-risk-scoring-pipeline) (produces
 the exports and reference) ·
-[Portfolio guide](https://github.com/sachin2967/ml-portfolio)
+[Portfolio guide](https://sachinyadav.me/)
 
 ## License
 

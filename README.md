@@ -63,9 +63,10 @@ What this shows, and what it doesn't:
 
 ### Repeated synthetic trials
 
-Ran 1,000 scenario-window evaluations
-against one frozen synthetic reference. An alert is any window status other
-than `HEALTHY`. The table shows the alert rate and Wilson interval.
+1,000 scenario-window evaluations (five scenarios × two window sizes × 100
+seeded repetitions) against one frozen synthetic reference. An alert is any
+window status other than `HEALTHY`. The table shows a subset of cells with the
+alert rate and its 95% Wilson interval.
 
 | Window rows | Scenario | Alert rate | 95% Wilson interval | Mean ROC-AUC |
 | ---: | --- | ---: | ---: | ---: |
@@ -148,10 +149,14 @@ python -m venv .venv && source .venv/bin/activate     # Windows: .\.venv\Scripts
 pip install -r requirements.txt
 make experiment   # regenerate drift_benchmark_report.json
 make replay-labels # regenerate delayed_label_replay_report.json
-make test         # lint and tests
+make test         # ruff lint + pytest (37 tests)
 make api          # http://127.0.0.1:8030/docs
 make dashboard    # Streamlit cockpit
 ```
+
+Without `make` (for example on Windows), run the matching commands from the
+[Makefile](Makefile) directly, such as `python -m pytest -q`. The test suite
+checks that the benchmark and replay scripts reproduce the committed JSON reports.
 
 Or with Docker: `docker compose up --build` (API and dashboard bind to loopback on
 8030 and 8530).
@@ -193,7 +198,8 @@ operational heuristics that have not been calibrated on live traffic.
 | `streamlit_app/` | Synthetic dashboard plus **Fraud Pilot** page |
 | `scripts/run_drift_experiments.py` | Reproducible synthetic experiment |
 | `scripts/replay_delayed_labels.py` | Synthetic multi-window replay with staggered label arrivals |
-| `tests/` | Detector, validation, and API tests |
+| `scripts/evaluate_repeated_drift.py` | Repeated seeded trials with Wilson intervals |
+| `tests/` | Detector, validation, API, and report-reproducibility tests |
 | `docs/` | Architecture, limits, operations |
 
 ## Limitations

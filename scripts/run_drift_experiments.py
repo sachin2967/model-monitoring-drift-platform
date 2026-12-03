@@ -18,7 +18,7 @@ from src.drift.simulator import DriftSimulator
 from src.drift.synthetic import FEATURES, make_synthetic_batch
 
 
-def run_experiments() -> dict:
+def run_experiments(out: Path | None = None) -> dict:
     root = Path(__file__).resolve().parent.parent
     training = make_synthetic_batch(4000, seed=42)
     reference = training[FEATURES].copy()
@@ -43,7 +43,7 @@ def run_experiments() -> dict:
     windows = []
     for index, (window_id, scenario) in enumerate(scenarios):
         batch = make_synthetic_batch(1000, seed=100 + index)
-        y_true = batch.pop("is_at_risk").to_numpy()
+        y_true = batch.pop("is_at_risk").to_numpy(copy=True)
         label_uniform = batch.pop("_label_uniform").to_numpy()
 
         if scenario == "mild_covariate":
@@ -115,7 +115,7 @@ def run_experiments() -> dict:
         ],
         "simulated_windows": windows,
     }
-    out = root / "drift_benchmark_report.json"
+    out = out or root / "drift_benchmark_report.json"
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     print(f"Saved report to {out}")

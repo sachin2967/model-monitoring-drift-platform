@@ -29,6 +29,26 @@ exported prediction cohorts against a versioned training-only reference.
 
 *Local dashboard showing the synthetic drift scenarios and their descriptive diagnostic scores.*
 
+## Start here: the notebook
+
+[**`notebooks/drift_walkthrough.ipynb`**](notebooks/drift_walkthrough.ipynb) builds the monitor step by step, in plain language:
+
+PSI by hand → KS test and effect size → missing values → one status → six test weeks →
+false alarms → late labels.
+
+Outputs are saved, so it reads on GitHub without running anything. Its last cell checks
+every key number against the recorded results. The rest of this repository is the
+production version of the same logic: tested modules, an API and a dashboard.
+
+<details><summary>Run it yourself</summary>
+
+```bash
+pip install -r requirements.txt jupyter matplotlib
+jupyter lab notebooks/drift_walkthrough.ipynb
+```
+
+</details>
+
 ## Highlights
 
 - **Multiple detectors, reported separately:** quantile-binned PSI, two-sample KS,
@@ -198,6 +218,8 @@ operational heuristics that have not been calibrated on live traffic.
 
 | Path | Responsibility |
 | --- | --- |
+| `notebooks/` | The method, step by step |
+| `reports/` | Recorded results as JSON |
 | `src/drift/detectors.py` | PSI, KS, Wasserstein, chi-square, status aggregation |
 | `src/drift/fraud.py` | Fraud event schema, reference loading, cohort and label metrics |
 | `src/drift/history.py` | SQLite report persistence |

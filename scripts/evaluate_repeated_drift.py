@@ -120,6 +120,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     report = run(args.repetitions)
     path = ROOT / "reports" / "repeated_drift_report.json"
+    path.parent.mkdir(exist_ok=True)
     path.write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )

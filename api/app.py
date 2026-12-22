@@ -164,7 +164,7 @@ def evaluate_batch(data: BatchDataInput):
 @app.get("/api/benchmark")
 def get_benchmark_results():
     """Returns the latest 6-window controlled drift benchmark report."""
-    rep_file = PROJECT_ROOT / "drift_benchmark_report.json"
+    rep_file = PROJECT_ROOT / "reports" / "drift_benchmark_report.json"
     if not rep_file.exists():
         raise HTTPException(
             status_code=404,

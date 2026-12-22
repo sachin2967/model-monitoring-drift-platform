@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt \
 COPY src/ src/
 COPY api/ api/
 COPY streamlit_app/ streamlit_app/
-COPY drift_benchmark_report.json .
+COPY reports/drift_benchmark_report.json ./reports/
 RUN mkdir -p /app/state /app/reference && chown -R app:app /app
 
 USER app

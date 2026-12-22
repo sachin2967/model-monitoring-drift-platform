@@ -16,7 +16,7 @@ st.set_page_config(
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-BENCHMARK_PATH = PROJECT_ROOT / "drift_benchmark_report.json"
+BENCHMARK_PATH = PROJECT_ROOT / "reports" / "drift_benchmark_report.json"
 st.title("📡 Model Drift Monitoring Demonstration")
 st.markdown(
     "**Synthetic demo:** PSI, KS, Wasserstein, and categorical drift diagnostics against a seeded reference sample. "

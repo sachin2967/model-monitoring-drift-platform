@@ -119,7 +119,8 @@ if __name__ == "__main__":
     parser.add_argument("--repetitions", type=int, default=100)
     args = parser.parse_args()
     report = run(args.repetitions)
-    path = ROOT / "repeated_drift_report.json"
+    path = ROOT / "reports" / "repeated_drift_report.json"
+    path.parent.mkdir(exist_ok=True)
     path.write_text(
         json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )

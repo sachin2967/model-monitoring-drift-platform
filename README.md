@@ -89,7 +89,7 @@ alert rate and its 95% Wilson interval.
 These rates are conditional on the frozen reference and fixed, uncorrected
 thresholds. Pure label reversal leaves the feature windows identical to the
 stable null, so the feature alert rates match despite the change in model ROC-AUC.
-The [report](repeated_drift_report.json) includes all scenarios and intervals.
+The [report](reports/repeated_drift_report.json) includes all scenarios and intervals.
 
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python scripts/evaluate_repeated_drift.py
@@ -115,7 +115,7 @@ four-hour minimum prediction age. Mature coverage was 50% at 12 hours
 and 90% at 48 hours. The score shift preserved ranking while raising the
 raw-score Brier score from 0.150 to 0.258. The replay also rejects a valid
 reference that declares a different model version. See the
-[replay report](delayed_label_replay_report.json) for the per-cutoff results.
+[replay report](reports/delayed_label_replay_report.json) for the per-cutoff results.
 
 ```bash
 python scripts/replay_delayed_labels.py
@@ -156,8 +156,8 @@ git clone https://github.com/sachin2967/model-monitoring-drift-platform.git
 cd model-monitoring-drift-platform
 python -m venv .venv && source .venv/bin/activate     # Windows: .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-make experiment   # regenerate drift_benchmark_report.json
-make replay-labels # regenerate delayed_label_replay_report.json
+make experiment   # regenerate reports/drift_benchmark_report.json
+make replay-labels # regenerate reports/delayed_label_replay_report.json
 make test         # ruff lint + pytest (37 tests)
 make api          # http://127.0.0.1:8030/docs
 make dashboard    # Streamlit cockpit

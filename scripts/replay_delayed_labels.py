@@ -166,7 +166,7 @@ def run_replay(directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output", type=Path, default=ROOT / "delayed_label_replay_report.json"
+        "--output", type=Path, default=ROOT / "reports" / "delayed_label_replay_report.json"
     )
     args = parser.parse_args()
     with TemporaryDirectory(prefix="monitoring-replay-") as temporary:

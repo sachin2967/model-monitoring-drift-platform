@@ -115,7 +115,7 @@ def run_experiments(out: Path | None = None) -> dict:
         ],
         "simulated_windows": windows,
     }
-    out = out or root / "drift_benchmark_report.json"
+    out = out or root / "reports" / "drift_benchmark_report.json"
     out.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
     print(f"Saved report to {out}")
